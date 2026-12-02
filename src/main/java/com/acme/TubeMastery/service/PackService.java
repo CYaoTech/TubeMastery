@@ -18,7 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
 @Service
 public class PackService {
 
-    public static final Duration PACK_INTERVAL = Duration.ofSeconds(30);
+    public static final Duration PACK_INTERVAL = Duration.ofMinutes(10);
     public static final int CARDS_PER_PACK = 4;
     public static final int MAX_PACKS = 10;
 

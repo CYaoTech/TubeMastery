@@ -9,6 +9,8 @@
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/HomeController.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/PackController.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/ProfileController.java
+/home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/ReadApiControllers.java
+/home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/dto/ApiViews.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/dto/AuctionDto.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/dto/BidRequest.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/dto/CreateAuctionRequest.java

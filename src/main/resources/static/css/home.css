@@ -249,13 +249,41 @@ main {
     line-clamp: 4;
 }
 
-.card {
+/* Neutralise Pico sur les cartes : <article role="button"> reçoit les styles
+   de bouton Pico (--pico-box-shadow bleu au focus/active, outline, fond...). */
+article.card[role="button"],
+article.card[role="button"]:hover,
+article.card[role="button"]:focus,
+article.card[role="button"]:focus-visible,
+article.card[role="button"]:active {
+    --pico-box-shadow: none;
+    --pico-outline-width: 0;
+    --pico-primary-focus: transparent;
+    --pico-card-box-shadow: none;
+    --pico-background-color: var(--color-card);
+    --pico-border-color: var(--color-border);
+    margin: 0;
+    padding: 0;
+    outline: none;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
     cursor: pointer;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    color: inherit;
 }
 
-.card:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
+article.card[role="button"]:hover {
+    border-color: var(--color-primary);
+}
+
+article.card.card-new[role="button"],
+article.card.card-new[role="button"]:hover,
+article.card.card-new[role="button"]:focus,
+article.card.card-new[role="button"]:focus-visible,
+article.card.card-new[role="button"]:active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 24px rgba(255, 0, 51, 0.35);
 }
 
 /* ---------- Modal : carte en grand ---------- */
@@ -435,6 +463,22 @@ main {
     gap: 24px;
 }
 
+.pack-slot,
+.pack-slot:hover,
+.pack-slot:focus,
+.pack-slot:active,
+.pack-slot:focus-visible {
+    /* Pico stylise [role=button] : fond, bordure et padding bleus = le contour */
+    --pico-background-color: transparent;
+    --pico-border-color: transparent;
+    --pico-box-shadow: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    outline: none;
+}
+
 .pack-slot {
     aspect-ratio: 880 / 1283;
     perspective: 1000px;
@@ -444,9 +488,25 @@ main {
     animation-delay: calc(var(--i) * 0.45s);
 }
 
+.pack-slot:focus,
+.pack-slot:active,
 .pack-slot:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 4px;
+    /* Pico applique un halo bleu sur [role=button] */
+    --pico-box-shadow: none;
+    --pico-outline-width: 0;
+    box-shadow: none;
+    outline: none;
+}
+
+.pack-slot-front .card,
+.pack-slot-front .card:focus,
+.pack-slot-front .card:active,
+.pack-slot-front .card:focus-visible,
+.pack-slot-front .card:hover {
+    /* Pico applique un halo/contour bleu sur [role=button] */
+    --pico-box-shadow: none;
+    --pico-outline-width: 0;
+    outline: none;
 }
 
 .pack-slot-inner {
@@ -489,8 +549,14 @@ main {
 
 .pack-slot-front .card {
     height: 100%;
-    box-shadow: 0 0 24px rgba(255, 0, 51, 0.35);
     border-color: var(--color-primary);
+}
+
+.pack-slot-front .card,
+.pack-slot-front .card:focus,
+.pack-slot-front .card:active,
+.pack-slot-front .card:focus-visible {
+    box-shadow: 0 0 24px rgba(255, 0, 51, 0.35);
 }
 
 .pack-slot-front .card:hover {
