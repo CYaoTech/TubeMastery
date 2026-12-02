@@ -734,3 +734,61 @@ main {
     flex-wrap: wrap;
     gap: 12px;
 }
+
+
+/* ==================================================
+   Compatibilité Pico CSS
+   Pico est chargé avant ce fichier : on neutralise ici
+   ce qui changeait l'apparence existante des pages.
+   ================================================== */
+
+:root {
+    --pico-font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    --pico-line-height: normal;
+    --pico-font-size: 100%;
+    --pico-text-decoration: none;
+}
+
+html {
+    font-size: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 0;
+    font-family: inherit;
+    line-height: normal;
+    color: inherit;
+}
+
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.17em; }
+
+label {
+    margin-bottom: 0;
+}
+
+input:not([type=checkbox], [type=radio]),
+select,
+textarea {
+    margin-bottom: 0;
+    line-height: normal;
+    font-family: inherit;
+}
+
+button,
+form [type=submit],
+form [type=button] {
+    width: auto;
+    margin-bottom: 0;
+    line-height: normal;
+    font-family: inherit;
+}
+
+a {
+    text-decoration-color: currentColor;
+}
+
+main {
+    padding-block: 32px;
+}
