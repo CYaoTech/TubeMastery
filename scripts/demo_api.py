@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Démo de l'API REST en lecture seule de TubeMastery (stdlib uniquement).
+"""Démo de l'API REST de TubeMastery (ici uniquement des GET ; voir ApiControllers.java pour POST/PUT/DELETE) (stdlib uniquement).
 
 Usage : python3 scripts/demo_api.py <pseudo> <mot_de_passe> [http://localhost:8080]
 

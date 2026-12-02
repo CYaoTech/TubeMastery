@@ -3,6 +3,7 @@ package com.acme.TubeMastery.config;
 import com.acme.TubeMastery.service.CustomUserDetailsService;
 
 import org.springframework.context.annotation.Bean;
+import org.springframework.http.HttpMethod;
 import org.springframework.context.annotation.Configuration;
 
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -54,6 +55,21 @@ public class SecurityConfig {
                     "/images/**",
                     "/favicon.ico"
                 ).permitAll()
+
+                // Inscription via l'API (équivalent de /auth/register)
+                .requestMatchers(HttpMethod.POST, "/api/v1/users").permitAll()
+
+                // Catalogue partagé (cartes, catégories, chaînes) et historique des mises : admins seulement
+                .requestMatchers(
+                    HttpMethod.POST, "/api/v1/cards/**", "/api/v1/categories/**", "/api/v1/channels/**"
+                ).hasRole("ADMIN")
+                .requestMatchers(
+                    HttpMethod.PUT, "/api/v1/cards/**", "/api/v1/categories/**", "/api/v1/channels/**"
+                ).hasRole("ADMIN")
+                .requestMatchers(
+                    HttpMethod.DELETE, "/api/v1/cards/**", "/api/v1/categories/**", "/api/v1/channels/**",
+                    "/api/v1/bids/**"
+                ).hasRole("ADMIN")
 
                 .anyRequest().authenticated()
             )

@@ -2,6 +2,8 @@
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/config/ChannelPoolInitializer.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/config/PasswordConfig.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/config/SecurityConfig.java
+/home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/ApiControllers.java
+/home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/ApiExceptionHandler.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/AuctionController.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/AuctionRestController.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/AuthController.java
@@ -9,7 +11,7 @@
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/HomeController.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/PackController.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/ProfileController.java
-/home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/controller/ReadApiControllers.java
+/home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/dto/ApiRequests.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/dto/ApiViews.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/dto/AuctionDto.java
 /home/cytech/TubeMastery/src/main/java/com/acme/TubeMastery/dto/BidRequest.java

@@ -23,6 +23,12 @@ public interface AuctionRepository extends JpaRepository<Auction, Long> {
 
     List<Auction> findBySellerAndStatus(User seller, Auction.Status status);
 
+    boolean existsByCard_Id(Long cardId);
+
+    boolean existsBySeller_IdUser(Long userId);
+
+    boolean existsByHighestBidder_IdUser(Long userId);
+
     /** Verrou d'écriture : sérialise les mises concurrentes et la clôture. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select a from Auction a where a.id = :id")

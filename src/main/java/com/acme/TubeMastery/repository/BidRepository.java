@@ -10,5 +10,7 @@ import java.util.List;
 @Repository
 public interface BidRepository extends JpaRepository<Bid, Long> {
 
+    boolean existsByBidder_IdUser(Long userId);
+
     List<Bid> findByAuctionIdOrderByAmountDesc(Long auctionId);
 }
