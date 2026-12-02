@@ -18,6 +18,11 @@
             </div>
         </div>
 
+    <div class="collection-search" th:unless="${#lists.isEmpty(cards)}">
+        <input type="search" id="card-search" placeholder="Rechercher une carte par nom…" aria-label="Rechercher une carte par nom" autocomplete="off">
+    </div>
+    <p class="empty" id="no-result" hidden>Aucune carte ne correspond à ta recherche.</p>
+
     <div class="rarity-filter" th:unless="${#lists.isEmpty(cards)}">
         <div class="rarity-filter-buttons" role="group" aria-label="Filtrer par rareté">
             <button type="button" class="rarity-btn" data-rarity="B" aria-pressed="false" title="Basique" aria-label="Basique"><span class="rarity-badge rarity-b">B</span></button>

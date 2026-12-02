@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragment/head :: head('Catalogue')}"></head>
+<body>
+
+<header th:replace="~{fragment/topbar :: topbar('catalog')}"></header>
+
+<main>
+    <div class="heading">
+        <div>
+            <h1>Catalogue</h1>
+            <p class="muted" th:text="${admin} ? 'Gère les cartes et les catégories, et associe-les entre elles.' : 'Recherche parmi les cartes et les catégories (modification réservée aux administrateurs).'">Catalogue</p>
+        </div>
+    </div>
+
+    <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert error" th:text="${errorMessage}"></div>
+
+    <!-- Recherche -->
+    <form class="catalog-search" th:action="@{/catalog}" method="get" role="search">
+        <input type="search" name="q" th:value="${q}" placeholder="Nom ou handle…" aria-label="Rechercher">
+        <select name="category" aria-label="Filtrer par catégorie">
+            <option value="0">Toutes les catégories</option>
+            <option th:each="c : ${allCategories}" th:value="${c.id}" th:text="${c.name}"
+                    th:selected="${c.id == categoryFilter}">Catégorie</option>
+        </select>
+        <button th:replace="~{fragment/button :: submit('Rechercher')}"></button>
+        <a class="btn btn-ghost" th:href="@{/catalog}" th:if="${!q.isEmpty() or categoryFilter != 0}">Réinitialiser</a>
+    </form>
+
+    <!-- Cartes -->
+    <section class="catalog-section">
+        <h2>Cartes <span class="muted" th:text="'(' + ${result.totalElements} + ')'">(0)</span></h2>
+
+        <form th:if="${admin}" class="catalog-form" th:action="@{/catalog/cards}" method="post">
+            <input type="hidden" name="id" th:if="${editCard != null}" th:value="${editCard.id}">
+            <label>Handle
+                <input name="handle" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._\-]{3,30}"
+                       th:value="${editCard?.handle}" placeholder="mrbeast">
+            </label>
+            <label>Nom
+                <input name="name" required maxlength="255" th:value="${editCard?.name}">
+            </label>
+            <label>Abonnés
+                <input type="number" name="subscriberCount" min="0" th:value="${editCard?.subscriberCount}">
+            </label>
+            <label>URL de la miniature
+                <input type="url" name="thumbnailUrl" maxlength="500" th:value="${editCard?.thumbnailUrl}">
+            </label>
+            <label class="wide">Description
+                <textarea name="description" rows="2" maxlength="255" th:text="${editCard?.description}"></textarea>
+            </label>
+            <fieldset class="wide">
+                <legend>Catégories</legend>
+                <span class="muted" th:if="${#lists.isEmpty(allCategories)}">Aucune catégorie : crée-en une ci-dessous.</span>
+                <label th:each="c : ${allCategories}">
+                    <input type="checkbox" name="categoryIds" th:value="${c.id}"
+                           th:checked="${editCard != null and editCard.categories.contains(c)}">
+                    <span th:text="${c.name}">Catégorie</span>
+                </label>
+            </fieldset>
+            <div class="wide catalog-actions">
+                <button type="submit" class="btn" th:text="${editCard != null} ? 'Enregistrer la carte' : 'Ajouter la carte'">Ajouter</button>
+                <a class="btn btn-ghost" th:if="${editCard != null}" th:href="@{/catalog}">Annuler</a>
+            </div>
+        </form>
+
+        <p class="empty" th:if="${#lists.isEmpty(cards)}">Aucune carte ne correspond.</p>
+        <table class="catalog-table" th:unless="${#lists.isEmpty(cards)}">
+            <thead><tr><th></th><th>Nom</th><th>Handle</th><th>Rareté</th><th>Abonnés</th><th>Catégories</th><th th:if="${admin}"></th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${cards}">
+                <td><img th:if="${c.thumbnailUrl}" th:src="${c.thumbnailUrl}" alt="" loading="lazy" referrerpolicy="no-referrer"></td>
+                <td th:text="${c.name}">Nom</td>
+                <td th:text="'@' + ${c.handle}">@handle</td>
+                <td><span class="rarity-badge" th:classappend="'rarity-' + ${#strings.toLowerCase(c.rarityCode)}"
+                          th:text="${c.rarityCode}" th:title="${c.rarityLabel}">B</span></td>
+                <td th:text="${c.subscriberCount != null} ? ${#numbers.formatInteger(c.subscriberCount, 1, 'WHITESPACE')} : '—'">0</td>
+                <td><span class="tag" th:each="k : ${c.categories}" th:text="${k.name}">cat</span></td>
+                <td th:if="${admin}" class="catalog-actions">
+                    <a class="btn btn-ghost btn-small" th:href="@{/catalog(editCard=${c.id})}">Modifier</a>
+                    <form th:action="@{/catalog/cards/{id}/delete(id=${c.id})}" method="post"
+                          onsubmit="return confirm('Supprimer cette carte ?');">
+                        <button type="submit" class="btn btn-ghost btn-small">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="pager" th:if="${result.totalPages > 1}">
+            <a class="btn btn-ghost btn-small" th:if="${result.hasPrevious}"
+               th:href="@{/catalog(q=${q},category=${categoryFilter},page=${result.number - 1})}">← Précédent</a>
+            <span class="muted" th:text="'Page ' + ${result.number + 1} + ' / ' + ${result.totalPages}">Page 1 / 1</span>
+            <a class="btn btn-ghost btn-small" th:if="${result.hasNext}"
+               th:href="@{/catalog(q=${q},category=${categoryFilter},page=${result.number + 1})}">Suivant →</a>
+        </div>
+    </section>
+
+    <!-- Catégories -->
+    <section class="catalog-section">
+        <h2>Catégories <span class="muted" th:text="'(' + ${#lists.size(categories)} + ')'">(0)</span></h2>
+
+        <form th:if="${admin}" class="catalog-form" th:action="@{/catalog/categories}" method="post">
+            <input type="hidden" name="id" th:if="${editCategory != null}" th:value="${editCategory.id}">
+            <label>Nom
+                <input name="name" required maxlength="255" th:value="${editCategory?.name}" placeholder="Gaming">
+            </label>
+            <div class="catalog-actions" style="align-items:flex-end">
+                <button type="submit" class="btn" th:text="${editCategory != null} ? 'Enregistrer' : 'Ajouter la catégorie'">Ajouter</button>
+                <a class="btn btn-ghost" th:if="${editCategory != null}" th:href="@{/catalog}">Annuler</a>
+            </div>
+        </form>
+
+        <p class="empty" th:if="${#lists.isEmpty(categories)}">Aucune catégorie ne correspond.</p>
+        <table class="catalog-table" th:unless="${#lists.isEmpty(categories)}">
+            <thead><tr><th>Nom</th><th>Cartes</th><th th:if="${admin}"></th></tr></thead>
+            <tbody>
+            <tr th:each="k : ${categories}">
+                <td><a class="profile-link" th:href="@{/catalog(category=${k.id})}" th:text="${k.name}">Nom</a></td>
+                <td th:text="${#lists.size(k.cards)}">0</td>
+                <td th:if="${admin}" class="catalog-actions">
+                    <a class="btn btn-ghost btn-small" th:href="@{/catalog(editCategory=${k.id})}">Modifier</a>
+                    <form th:action="@{/catalog/categories/{id}/delete(id=${k.id})}" method="post"
+                          onsubmit="return confirm('Supprimer cette catégorie ?');">
+                        <button type="submit" class="btn btn-ghost btn-small">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</body>
+</html>
