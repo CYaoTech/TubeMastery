@@ -921,3 +921,11 @@ main {
 .btn-small { padding: 4px 10px; font-size: .85rem; }
 .tag { display: inline-block; padding: 1px 8px; margin: 1px 2px; border-radius: 999px; background: var(--color-card-light); font-size: .8rem; }
 .pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; }
+
+/* ---------- Recherche dans la collection ---------- */
+.collection-search { display: flex; justify-content: center; margin-bottom: 16px; }
+.collection-search input {
+    width: min(100%, 420px);
+    padding: .5rem .8rem; border-radius: 8px; border: 1px solid var(--color-border);
+    background: var(--color-card); color: inherit; font: inherit;
+}

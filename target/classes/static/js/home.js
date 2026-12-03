@@ -105,11 +105,24 @@ function updateCount() {
     document.getElementById('card-count-label').textContent = count > 1 ? 'cartes' : 'carte';
 }
 
+const searchInput = document.getElementById('card-search');
+
+function normalize(text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
 function applyFilter() {
     const selected = selectedRarities();
+    const query = searchInput ? normalize(searchInput.value) : '';
+    let visible = 0;
     document.querySelectorAll('.grid .card').forEach(card => {
-        card.hidden = selected.length > 0 && !selected.includes(card.dataset.rarity);
+        const rarityOk = selected.length === 0 || selected.includes(card.dataset.rarity);
+        const nameOk = query === '' || normalize(card.querySelector('h2').textContent).includes(query);
+        card.hidden = !(rarityOk && nameOk);
+        if (!card.hidden) visible++;
     });
+    const noResult = document.getElementById('no-result');
+    if (noResult) noResult.hidden = visible > 0 || document.querySelectorAll('.grid .card').length === 0;
     if (discardAll) {
         discardAll.disabled = selected.length === 0;
         discardAll.title = selected.length === 0
@@ -117,6 +130,8 @@ function applyFilter() {
             : 'Défausser toutes les cartes des raretés sélectionnées';
     }
 }
+
+if (searchInput) searchInput.addEventListener('input', applyFilter);
 
 rarityButtons.forEach(button => {
     button.addEventListener('click', () => {
