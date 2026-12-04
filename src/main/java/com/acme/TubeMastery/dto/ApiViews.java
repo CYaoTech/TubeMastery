@@ -45,9 +45,14 @@ public final class ApiViews {
         }
     }
 
-    public record ChannelView(String handle, Long subscriberCount, String status, String source) {
+    /** thumbnailUrl = photo de profil YouTube (null dans les listes, pour ne pas scraper chaque chaîne). */
+    public record ChannelView(String handle, Long subscriberCount, String status, String source, String thumbnailUrl) {
         public static ChannelView from(ChannelPoolEntry e) {
-            return new ChannelView(e.getHandle(), e.getSubscriberCount(), e.getStatus().name(), e.getSource());
+            return from(e, null);
+        }
+
+        public static ChannelView from(ChannelPoolEntry e, String thumbnailUrl) {
+            return new ChannelView(e.getHandle(), e.getSubscriberCount(), e.getStatus().name(), e.getSource(), thumbnailUrl);
         }
     }
 }

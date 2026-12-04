@@ -71,8 +71,8 @@ public class SecurityConfig {
                     "/api/v1/bids/**"
                 ).hasRole("ADMIN")
 
-                // Page « Catalogue » : lecture/recherche pour tous, modifications réservées aux admins
-                .requestMatchers(HttpMethod.POST, "/catalog/**").hasRole("ADMIN")
+                // Page « Catalogue » (lecture comme modifications) : admins seulement (app.admin-usernames)
+                .requestMatchers("/catalog", "/catalog/**").hasRole("ADMIN")
 
                 .anyRequest().authenticated()
             )

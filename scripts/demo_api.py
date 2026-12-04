@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Usage : python3 scripts/demo_api.py <pseudo> <mot_de_passe> [http://localhost:8080]
+Usage : python3 scripts/demo_api.py <pseudo> <mot_de_passe>
 """
 import json
 import re
@@ -10,10 +10,14 @@ import urllib.parse
 import urllib.request
 from http.cookiejar import CookieJar
 
-if len(sys.argv) < 3:
+BASE = "http://localhost:8080"
+USERNAME = "BerretMan"
+YOUTUBER = "cyprien"
+AUCTION_ID = 1
+
+if len(sys.argv) != 3:
     sys.exit(__doc__)
 USER, PASSWORD = sys.argv[1], sys.argv[2]
-BASE = sys.argv[3] if len(sys.argv) > 3 else "http://localhost:8080"
 
 opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
 
@@ -52,10 +56,6 @@ def show(titre, data):
 login()
 print("Connecté.")
 
-users = get("/users", page=0, size=3)
-show("GET /users?size=3", users)
-
-if isinstance(users, list) and users:
-    uid = users[0].get("id")
-    show(f"GET /users/{uid}", get(f"/users/{uid}"))
-    show(f"GET /users/{uid}/cards", get(f"/users/{uid}/cards"))
+show(f"Utilisateur {USERNAME}", get(f"/users/by-name/{urllib.parse.quote(USERNAME, safe='')}"))
+show(f"Youtubeur {YOUTUBER}", get(f"/channels/{urllib.parse.quote(YOUTUBER, safe='')}"))
+show(f"Enchère {AUCTION_ID}", get(f"/auctions/{AUCTION_ID}"))

@@ -7,6 +7,7 @@ import com.acme.TubeMastery.model.*;
 import com.acme.TubeMastery.repository.*;
 import com.acme.TubeMastery.service.AuctionService;
 import com.acme.TubeMastery.service.UserService;
+import com.acme.TubeMastery.service.YoutubeServiceFinal;
 
 import jakarta.validation.Valid;
 
@@ -22,6 +23,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -271,6 +273,11 @@ public final class ApiControllers {
             return UserView.from(orNotFound(repo.findById(id), "Utilisateur"));
         }
 
+        @GetMapping("/by-name/{username}")
+        public UserView getByName(@PathVariable String username) {
+            return UserView.from(orNotFound(repo.findByUsernameIgnoreCase(username), "Utilisateur"));
+        }
+
         @GetMapping("/{id}/cards")
         public List<CardView> cards(@PathVariable Long id) {
             return orNotFound(repo.findById(id), "Utilisateur").getCards().stream().map(CardView::from).toList();
@@ -410,7 +417,14 @@ public final class ApiControllers {
     @RequestMapping("/api/v1/channels")
     public static class Channels {
         private final ChannelPoolRepository repo;
-        public Channels(ChannelPoolRepository repo) { this.repo = repo; }
+        private final CardRepository cardRepo;
+        private final YoutubeServiceFinal youtube;
+
+        public Channels(ChannelPoolRepository repo, CardRepository cardRepo, YoutubeServiceFinal youtube) {
+            this.repo = repo;
+            this.cardRepo = cardRepo;
+            this.youtube = youtube;
+        }
 
         @GetMapping
         public List<ChannelView> list(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "50") int size) {
@@ -419,7 +433,21 @@ public final class ApiControllers {
 
         @GetMapping("/{handle}")
         public ChannelView get(@PathVariable String handle) {
-            return ChannelView.from(orNotFound(repo.findById(handle), "Chaîne"));
+            ChannelPoolEntry entry = orNotFound(repo.findById(handle), "Chaîne");
+            return ChannelView.from(entry, avatarOf(entry.getHandle()));
+        }
+
+        /** Photo de profil : celle de la carte si la chaîne a déjà été scrapée, sinon lue en direct sur YouTube. */
+        private String avatarOf(String handle) {
+            return cardRepo.findByHandle(handle.toLowerCase(Locale.ROOT))
+                .map(Card::getThumbnailUrl)
+                .orElseGet(() -> {
+                    try {
+                        return youtube.getYoutuber(handle).getThumbnailUrl();
+                    } catch (IllegalStateException e) {
+                        return null; // chaîne introuvable ou YouTube injoignable
+                    }
+                });
         }
 
         @PostMapping
