@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
-"""Démo de l'API REST de TubeMastery (ici uniquement des GET ; voir ApiControllers.java pour POST/PUT/DELETE) (stdlib uniquement).
-
+"""
 Usage : python3 scripts/demo_api.py <pseudo> <mot_de_passe> [http://localhost:8080]
-
-L'API est protégée par Spring Security : on se connecte comme le formulaire
-web (GET /auth/login -> récupère le jeton CSRF -> POST /auth/login), puis le
-cookie de session JSESSIONID est réutilisé pour les appels /api/v1/...
 """
 import json
 import re
@@ -59,12 +54,8 @@ print("Connecté.")
 
 users = get("/users", page=0, size=3)
 show("GET /users?size=3", users)
-for ressource in ("cards", "categories", "bids", "profiles", "channels"):
-    show(f"GET /{ressource}?size=2", get(f"/{ressource}", size=2))
 
 if isinstance(users, list) and users:
     uid = users[0].get("id")
     show(f"GET /users/{uid}", get(f"/users/{uid}"))
     show(f"GET /users/{uid}/cards", get(f"/users/{uid}/cards"))
-
-show("GET /cards/999999 (404 attendu)", get("/cards/999999"))
